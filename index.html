@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITE 45 LORE EVENT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Shock Surgent';
+            src: url('https://cdn.jsdelivr.net/gh/b1386082-blip/SCPRAISAOC_REP@main/Shock%20Surgent.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-color: #050505;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            z-index: 55;
+            pointer-events: none;
+        }
+
+        .vhs-noise {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.04;
+            z-index: 56;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        .tracking-distortion {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 8vh;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.02) 30%,
+                rgba(255, 255, 255, 0.06) 50%,
+                rgba(255, 255, 255, 0.02) 70%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            z-index: 57;
+            pointer-events: none;
+            animation: tracking-roll 7s infinite linear;
+            mix-blend-mode: screen;
+        }
+
+        .tracking-line-thin {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 1px;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0px 0px 3px rgba(255,255,255,0.5), 0px 0px 6px rgba(255,255,255,0.2);
+            z-index: 58;
+            pointer-events: none;
+            animation: tracking-roll 7s infinite linear, tracking-flicker 0.15s infinite;
+        }
+
+        @keyframes tracking-roll {
+            0% { transform: translateY(-20vh); }
+            100% { transform: translateY(120vh); }
+        }
+        
+        @keyframes tracking-flicker {
+            0% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.95) 100%);
+        }
+
+        .title-font {
+            font-family: 'Shock Surgent', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .number-box {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .number-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 30%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .number-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--bg-color);
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        @keyframes float-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.02); }
+        }
+
+        .watermark-anim {
+            animation: float-pulse 8s ease-in-out infinite;
+        }
+
+        .intro-hidden {
+            visibility: hidden;
+        }
+
+        .intro-visible {
+            visibility: visible;
+        }
+
+        .glitch-reveal-anim {
+            animation: glitch-reveal 0.6s forwards;
+        }
+
+        @keyframes glitch-reveal {
+            0% { opacity: 0; transform: translateY(10px) skewX(20deg); text-shadow: 2px 0 0 white, -2px 0 0 gray; }
+            20% { opacity: 1; transform: translateY(-5px) skewX(-10deg); }
+            40% { opacity: 0.5; transform: translateY(5px) skewX(5deg); }
+            60% { opacity: 1; transform: translateY(-2px) skewX(-2deg); }
+            80% { opacity: 0.8; transform: translateY(1px) skewX(1deg); }
+            100% { opacity: 1; transform: translateY(0) skewX(0); text-shadow: none; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen w-full relative">
+
+    <div id="watermark-container" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[600px] aspect-square z-10 pointer-events-none watermark-anim flex items-center justify-center">
+        <img src="https://github.com/b1386082-blip/SCPRAISAOC_REP/blob/main/32da645be6ae9d3acb6e8332f5446a75.webp?raw=true" 
+             alt="Site 45 Logo Watermark" 
+             id="watermark-logo"
+             class="w-full h-full object-contain grayscale opacity-0 absolute inset-0" 
+             style="transition: opacity 0.5s ease-out;" />
+             
+        <div id="watermark-redact" class="absolute inset-0 w-full h-full"></div>
+    </div>
+
+    <canvas id="bg-canvas" class="absolute inset-0 z-0"></canvas>
+    
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <div class="vhs-noise"></div>
+    <div class="tracking-distortion"></div>
+    <div class="tracking-line-thin"></div>
+
+    <main id="main-content" class="relative z-20 flex flex-col items-center justify-center w-full max-w-5xl p-6 intro-hidden">
+        
+        <h1 id="event-title" class="title-font text-5xl md:text-7xl font-semibold tracking-widest text-center mb-1 text-white cursor-default">
+            SITE 45 LORE EVENT
+        </h1>
+        <h2 id="event-subtitle" class="title-font text-lg md:text-2xl tracking-[0.4em] text-center mb-12 text-gray-400 font-bold border-b border-gray-800 pb-4 w-full max-w-2xl uppercase">
+            TIME UNTIL EVENT
+        </h2>
+
+        <div id="counter-container" class="flex gap-3 md:gap-8 justify-center w-full">
+            <div class="flex flex-col items-center">
+                <div class="number-box w-16 h-16 md:w-24 md:h-24 rounded-sm backdrop-blur-sm">
+                    <span id="t-days" class="title-font text-2xl md:text-4xl font-bold text-white tracking-widest relative z-0">00</span>
+                </div>
+                <span class="text-[0.6rem] md:text-xs text-gray-500 tracking-[0.2em] mt-3 uppercase">Days</span>
+            </div>
+            
+            <div class="title-font text-xl md:text-3xl text-gray-600 self-start mt-2 md:mt-3">:</div>
+
+            <div class="flex flex-col items-center">
+                <div class="number-box w-16 h-16 md:w-24 md:h-24 rounded-sm backdrop-blur-sm">
+                    <span id="t-hours" class="title-font text-2xl md:text-4xl font-bold text-white tracking-widest relative z-0">00</span>
+                </div>
+                <span class="text-[0.6rem] md:text-xs text-gray-500 tracking-[0.2em] mt-3 uppercase">Hours</span>
+            </div>
+
+            <div class="title-font text-xl md:text-3xl text-gray-600 self-start mt-2 md:mt-3">:</div>
+
+            <div class="flex flex-col items-center">
+                <div class="number-box w-16 h-16 md:w-24 md:h-24 rounded-sm backdrop-blur-sm">
+                    <span id="t-mins" class="title-font text-2xl md:text-4xl font-bold text-white tracking-widest relative z-0">00</span>
+                </div>
+                <span class="text-[0.6rem] md:text-xs text-gray-500 tracking-[0.2em] mt-3 uppercase">Minutes</span>
+            </div>
+
+            <div class="title-font text-xl md:text-3xl text-gray-600 self-start mt-2 md:mt-3">:</div>
+
+            <div class="flex flex-col items-center">
+                <div class="number-box w-16 h-16 md:w-24 md:h-24 rounded-sm backdrop-blur-sm">
+                    <span id="t-secs" class="title-font text-2xl md:text-4xl font-bold text-white tracking-widest relative z-0">00</span>
+                </div>
+                <span class="text-[0.6rem] md:text-xs text-gray-500 tracking-[0.2em] mt-3 uppercase">Seconds</span>
+            </div>
+        </div>
+
+        <div id="local-time-container" class="mt-16 text-center w-full max-w-2xl">
+            <p id="local-time" class="text-xs md:text-sm text-gray-400 tracking-wider font-mono uppercase">
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const mainContent = document.getElementById('main-content');
+            
+            const watermarkLogo = document.getElementById('watermark-logo');
+            const watermarkRedact = document.getElementById('watermark-redact');
+            
+            const titleEl = document.getElementById('event-title');
+            const subtitleEl = document.getElementById('event-subtitle');
+            const counterContainer = document.getElementById('counter-container');
+            const localTimeContainer = document.getElementById('local-time-container');
+            
+            const elDays = document.getElementById('t-days');
+            const elHours = document.getElementById('t-hours');
+            const elMins = document.getElementById('t-mins');
+            const elSecs = document.getElementById('t-secs');
+
+            titleEl.style.opacity = '0';
+            subtitleEl.style.opacity = '0';
+            subtitleEl.style.transform = 'translateY(-20px)';
+            subtitleEl.style.transition = 'all 0.5s ease';
+            counterContainer.style.opacity = '0';
+            counterContainer.style.transform = 'translateY(20px)';
+            counterContainer.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            localTimeContainer.style.opacity = '0';
+            localTimeContainer.style.transition = 'opacity 1.5s ease';
+
+            watermarkRedact.style.display = 'grid';
+            watermarkRedact.style.gridTemplateColumns = 'repeat(5, 1fr)';
+            watermarkRedact.style.gridTemplateRows = 'repeat(5, 1fr)';
+            
+            for(let i=0; i<25; i++) {
+                let cube = document.createElement('div');
+                cube.className = 'bg-white';
+                let rx = (Math.random() - 0.5) * 1000;
+                let ry = (Math.random() - 0.5) * 1000;
+                let rz = (Math.random() - 0.5) * 360;
+                cube.style.transform = `translate(${rx}px, ${ry}px) rotate(${rz}deg) scale(0)`;
+                cube.style.opacity = '0';
+                cube.style.transition = `all ${0.6 + Math.random()*0.8}s cubic-bezier(0.2, 0.8, 0.2, 1)`;
+                watermarkRedact.appendChild(cube);
+            }
+
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            
+            let startTime = Date.now();
+            const INTRO_DURATION = 12000; 
+            
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function drawGrid() {
+                ctx.clearRect(0, 0, width, height);
+                const now = Date.now();
+                const elapsed = now - startTime;
+                
+                const progress = Math.min(elapsed / INTRO_DURATION, 1);
+                const easeProgress = 1 - Math.pow(1 - progress, 3); 
+                
+                const cellSize = 60;
+                const cols = Math.ceil(width / cellSize);
+                const rows = Math.ceil(height / cellSize);
+                
+                const maxDist = Math.sqrt(Math.pow(width/2, 2) + Math.pow(height/2, 2));
+                const currentRadius = maxDist * easeProgress;
+
+                ctx.lineWidth = 1;
+                
+                for (let i = 0; i <= cols; i++) {
+                    for (let j = 0; j <= rows; j++) {
+                        const x = i * cellSize;
+                        const y = j * cellSize;
+                        
+                        const distX = x - width / 2;
+                        const distY = y - height / 2;
+                        const dist = Math.sqrt(distX * distX + distY * distY);
+                        
+                        if (dist <= currentRadius) {
+                            const alphaReveal = Math.min((currentRadius - dist) / 200, 1);
+                            
+                            ctx.strokeStyle = `rgba(150, 150, 150, ${alphaReveal * 0.7})`;
+                            ctx.beginPath();
+                            ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y);
+                            ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5);
+                            ctx.stroke();
+
+                            if (i < cols && j < rows) {
+                                const cx = x + cellSize / 2;
+                                const cy = y + cellSize / 2;
+                                const xSize = 6; 
+
+                                ctx.strokeStyle = `rgba(255, 255, 255, ${alphaReveal * 0.5})`;
+                                ctx.beginPath();
+                                ctx.moveTo(cx - xSize, cy - xSize);
+                                ctx.lineTo(cx + xSize, cy + xSize);
+                                ctx.moveTo(cx + xSize, cy - xSize);
+                                ctx.lineTo(cx - xSize, cy + xSize);
+                                ctx.stroke();
+                            }
+                            
+                            ctx.strokeStyle = `rgba(50, 50, 50, ${alphaReveal * 0.4})`;
+                            if (i < cols) {
+                                ctx.beginPath();
+                                ctx.moveTo(x, y); ctx.lineTo(x + cellSize, y);
+                                ctx.stroke();
+                            }
+                            if (j < rows) {
+                                ctx.beginPath();
+                                ctx.moveTo(x, y); ctx.lineTo(x, y + cellSize);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                }
+                
+                if (progress < 1) requestAnimationFrame(drawGrid);
+            }
+            
+            drawGrid();
+
+            setTimeout(() => {
+                
+                const cubes = watermarkRedact.children;
+                for(let i=0; i<cubes.length; i++) {
+                    setTimeout(() => {
+                        cubes[i].style.transform = 'translate(0, 0) rotate(0deg) scale(1.05)';
+                        cubes[i].style.opacity = '0.06'; 
+                    }, Math.random() * 800);
+                }
+
+                setTimeout(() => {
+                    watermarkLogo.style.opacity = '0.06'; 
+                    watermarkRedact.style.transition = 'transform 1.2s cubic-bezier(0.85, 0, 0.15, 1), opacity 1.2s';
+                    watermarkRedact.style.transformOrigin = 'right';
+                    watermarkRedact.style.transform = 'scaleX(0)'; 
+                }, 1800);
+
+                mainContent.classList.remove('intro-hidden');
+                mainContent.classList.add('intro-visible');
+
+                setTimeout(() => {
+                    titleEl.classList.add('glitch-reveal-anim');
+                }, 2200);
+
+                setTimeout(() => {
+                    subtitleEl.style.opacity = '1';
+                    subtitleEl.style.transform = 'translateY(0)';
+                }, 2600);
+
+                setTimeout(() => {
+                    counterContainer.style.opacity = '1';
+                    counterContainer.style.transform = 'translateY(0)';
+                    
+                    const scrambleDuration = 1800; 
+                    const scrambleEnd = Date.now() + scrambleDuration;
+                    
+                    function doScramble() {
+                        if (Date.now() < scrambleEnd) {
+                            elDays.innerText = String(Math.floor(Math.random() * 100)).padStart(2, '0');
+                            elHours.innerText = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+                            elMins.innerText = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+                            elSecs.innerText = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+                            requestAnimationFrame(doScramble);
+                        } else {
+                            updateTimer();
+                        }
+                    }
+                    doScramble();
+
+                }, 2900);
+
+                setTimeout(() => {
+                    localTimeContainer.style.opacity = '1';
+                }, 4900);
+
+            }, INTRO_DURATION - 1000); 
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlTarget = urlParams.get('target');
+            
+            let targetDate;
+            if (urlTarget) {
+                targetDate = new Date(urlTarget);
+            } else {
+                targetDate = new Date('2026-05-03T00:00:00'); 
+            }
+
+            const localTimeStr = new Intl.DateTimeFormat(navigator.language, {
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit', 
+                timeZoneName: 'short'
+            }).format(targetDate);
+            
+            document.getElementById('local-time').innerHTML = `EXACT TIME UNTIL EVENT: <span class="text-white">${localTimeStr}</span> <br><span class="text-[0.65rem] text-gray-600 mt-1 block">(RELATIVE TO YOUR LOCAL DEVICE TIMEZONE)</span>`;
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = targetDate.getTime() - now;
+
+                if (distance < 0) {
+                    elDays.innerText = "00";
+                    elHours.innerText = "00";
+                    elMins.innerText = "00";
+                    elSecs.innerText = "00";
+                    subtitleEl.innerText = "EVENT IN PROGRESS";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                elDays.innerText = String(days).padStart(2, '0');
+                elHours.innerText = String(hours).padStart(2, '0');
+                elMins.innerText = String(minutes).padStart(2, '0');
+                elSecs.innerText = String(seconds).padStart(2, '0');
+
+                requestAnimationFrame(updateTimer);
+            }
+
+        });
+    </script>
+</body>
+</html>
